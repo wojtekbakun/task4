@@ -70,7 +70,7 @@ jobs:
           persist-credentials: false
 
       # Katalog static/vendors to skopiowane biblioteki zewnętrzne (Bootstrap, jQuery, Font Awesome),
-      # a nie nasz kod – pomijamy go, żeby SAST oceniał kod aplikacji.
+      # a raporty to wygenerowane wyniki skanów – to nie jest nasz kod, więc SAST je pomija.
       # --error: każde znalezisko zatrzymuje pipeline, więc build się nie wykona.
       - name: Semgrep – skan kodu aplikacji
         run: |
@@ -80,6 +80,7 @@ jobs:
             --config p/default \
             --config p/secrets \
             --exclude src/main/resources/static/vendors \
+            --exclude raporty \
             --metrics=off \
             --json-output=semgrep.json \
             --sarif-output=semgrep.sarif \
