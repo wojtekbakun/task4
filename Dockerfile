@@ -9,8 +9,12 @@ WORKDIR /app
 COPY src /app/src
 COPY pom.xml /app
 
+# Maven Central rate-limits shared CI runners (HTTP 429), so dependencies
+# are downloaded from Google's official Maven Central mirror
+COPY maven-settings.xml /app
+
 # Package the application
-RUN mvn clean install -DskipTests
+RUN mvn -B -s maven-settings.xml clean install -DskipTests
 
 # ---- Deploy Stage ----
 # openjdk:11-jdk-slim was removed from Docker Hub, so we use the Eclipse Temurin JRE
